@@ -1,0 +1,28 @@
+4bit comparator design:
+
+module comparator (
+  input  logic [3:0] a, b,
+  output logic gt, eq, lt
+);
+  assign gt = (a > b);
+  assign eq = (a == b);
+  assign lt = (a < b);
+endmodule
+
+
+Testbench:
+
+module tb;
+  logic [3:0] a, b; logic gt, eq, lt;
+  comparator dut (.*);
+  initial begin
+    $dumpfile("wave.vcd"); $dumpvars(0, tb);
+    repeat (8) begin
+      a = $urandom_range(0,15); b = $urandom_range(0,15); #5;
+      $display("a=%0d b=%0d -> gt=%b eq=%b lt=%b", a, b, gt, eq, lt);
+    end
+    $finish;
+  end
+endmodule
+
+
